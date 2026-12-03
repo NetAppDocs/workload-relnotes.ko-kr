@@ -15,6 +15,56 @@ NetApp Workload Factory에 포함된 워크로드의 최신 변경 사항에 대
 
 
 
+[[27-november-2026]]
+== 2026년 11월 27일
+
+
+
+[[amazon-fsx-for-netapp-ontap]]
+=== NetApp ONTAP용 Amazon FSx
+
+
+
+==== 잘 설계된 대시보드 개선 사항
+
+Workload Factory는 이제 잘 설계된 대시보드에 다음과 같은 개선 사항을 포함합니다.
+
+
+
+===== 잘 설계된 아키텍처 분석에서 SAP HANA 워크로드에 대한 새로운 권장 사항
+
+Workload Factory는 이제 FSx for ONTAP 파일 시스템에 대한 well-architected 분석에 다음과 같은 SAP HANA 구성을 포함합니다:
+
+* *SAP HANA용 랜섬웨어 보호*: SAP HANA 데이터 및 로그 볼륨에서 NetApp AI 기반 자율형 랜섬웨어 보호(ARP/AI)를 비활성화하고 SnapCenter 변조 방지 스냅샷으로 보호하는 것이 좋습니다.
+* *단일 가용 영역 배포*: SAP HANA 데이터 및 로그 볼륨을 단일 가용 영역 파일 시스템에 배치하는 것이 좋습니다.
+* *SAP HANA 전용 스토리지 VM*: SAP HANA 전용 스토리지 VM 사용을 권장합니다.
+* *데이터 및 로그 볼륨용 별도의 스토리지 VM 사용*: SAP HANA 데이터 및 로그 볼륨을 별도의 스토리지 VM에서 제공하는 것이 좋습니다.
+* *전용 볼륨*: SAP HANA 데이터, 로그 및 공유 볼륨을 분리하여 사용하는 것을 권장합니다.
+* *볼륨 스타일*: SAP HANA 데이터, 로그 및 공유 볼륨에는 FlexVol 볼륨을 권장합니다.
+* *NFS TCP 최대 전송 크기*: SAP HANA를 서비스하는 스토리지 VM의 경우 NFS TCP 최대 전송 크기를 262144로 설정하는 것이 좋습니다.
+* *서브넷 배치*: SAP HANA를 실행하는 EC2 인스턴스를 SAP HANA 볼륨이 저장된 파일 시스템과 동일한 서브넷에 배포하는 것이 좋습니다.
+* *애플리케이션 일관성 스냅샷*: SAP HANA용 SnapCenter 플러그인 또는 SAP HANA 데이터 스냅샷을 사용하여 SAP HANA 데이터 볼륨을 보호하는 것이 좋습니다.
+* *콜드 데이터 티어링*: 활성 데이터베이스 데이터가 고성능 스토리지에 유지되도록 SAP HANA 데이터, 로그 및 공유 볼륨에 대해 "없음" 티어링 정책을 권장합니다.
+
+
+
+
+===== 잘 설계된 아키텍처 분석에서 Kubernetes 워크로드에 대한 새로운 권장 사항
+
+Workload Factory는 이제 FSx for ONTAP 파일 시스템에 대한 Well-Architected 분석에 다음 Kubernetes 구성을 포함합니다:
+
+* *스냅샷 만료*: Kubernetes와 스토리지의 동기화를 유지하기 위해 Kubernetes에서 VolumeSnapshot을 삭제하는 것이 좋습니다.
+* *비활성 NAS 볼륨* 및 *비활성 블록 장치*: 데이터를 용량 풀 계층으로 아카이빙하거나 Kubernetes에서 영구 볼륨을 제거하는 것이 좋습니다.
+* *Kubernetes 영구 볼륨에 Trident 사용*: Kubernetes가 전체 볼륨 수명 주기를 관리할 수 있도록 NetApp Trident를 사용하여 Kubernetes 영구 볼륨을 프로비저닝하는 것을 권장합니다.
+* *Trident 프로비저닝 모델*: 대규모 Kubernetes 환경에는 Trident NAS Economy 프로비저닝을 사용하는 것이 좋습니다.
+* *볼륨 개수*: 파일 시스템의 볼륨 제한에 도달하기 전에 볼륨 수를 줄이는 것이 좋습니다. 이렇게 하면 Kubernetes가 제한에 도달한 후 새 영구 볼륨을 생성할 수 있습니다.
+* *볼륨 용량 여유 공간*: Kubernetes 영구 볼륨을 지원하는 볼륨의 경우, 볼륨 크기를 조정하는 대신 영구 볼륨 클레임을 확장하거나 Trident _자동 증가 정책_을 사용하는 것이 좋습니다. 80% 임계값은 변경되지 않았습니다.
+
+
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/configuration-analysis.html["잘 설계된 분석에 대해 자세히 알아보세요."]
+
+
+
 [[26-november-2026]]
 == 2026년 11월 26일
 
